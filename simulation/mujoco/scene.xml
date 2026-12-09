@@ -1,0 +1,38 @@
+<mujoco model="jx1_scene">
+  <include file="jx1.xml"/>
+
+  <!-- Closer framing & balanced bounding extent for the ~1.2m humanoid -->
+  <statistic center="0.0 0.0 0.72" extent="1.35"/>
+
+  <visual>
+    <quality shadowsize="4096" offsamples="4"/>
+    <!-- Dark background/sky gradient to match the dark studio backdrop -->
+    <rgba haze="0.08 0.09 0.11 1.0"/>
+    <headlight ambient="0.22 0.24 0.28" diffuse="0.55 0.57 0.60" specular="0.35 0.35 0.38"/>
+    <map fogstart="3.0" fogend="12.0" shadowclip="10.0"/>
+  </visual>
+
+  <asset>
+    <!-- High-contrast dark slate checker texture -->
+    <texture name="dark_grid" type="2d" builtin="checker"
+             rgb1="0.14 0.16 0.19" rgb2="0.07 0.08 0.10"
+             width="512" height="512"/>
+    <material name="dark_grid_mat" texture="dark_grid"
+              texrepeat="24 24" reflectance="0.15" shininess="0.2" specular="0.15"/>
+  </asset>
+
+  <worldbody>
+    <!-- Key directional light + rim/fill light for crisp edge contrast -->
+    <light name="key_light" pos="1.8 -1.6 2.8" dir="-0.55 0.48 -0.68"
+           diffuse="0.95 0.96 0.98" specular="0.45 0.45 0.48"
+           castshadow="true" directional="true"/>
+    <light name="fill_light" pos="-1.8 1.5 2.0" dir="0.6 -0.5 -0.6"
+           diffuse="0.35 0.37 0.42" specular="0.15 0.15 0.18"
+           castshadow="false" directional="true"/>
+
+    <!-- Slightly elevated dark checker overlay just above jx1.xml's floor (z = 0.0005)
+         so it replaces the bright floor visually without a duplicate "floor" geom name -->
+    <geom name="high_contrast_floor" type="plane" pos="0 0 0.0005" size="0 0 0.05"
+          material="dark_grid_mat" contype="0" conaffinity="0" group="2"/>
+  </worldbody>
+</mujoco>
